@@ -1,0 +1,25 @@
+<?php
+$s_plugin_ModoDaltonico_nombre = 'Color Blind Mode';
+$s_plugin_ModoDaltonico_descripcion = 'Accessible color filters for users with protanopia, deuteranopia or tritanopia, with a floating button and status indicator.';
+$s_plugin_ModoDaltonico_activar = 'Enable';
+$s_plugin_ModoDaltonico_desactivar = 'Disable';
+$s_plugin_ModoDaltonico_protanopia = 'Protanopia (red-blind)';
+$s_plugin_ModoDaltonico_deuteranopia = 'Deuteranopia (green-blind)';
+$s_plugin_ModoDaltonico_tritanopia = 'Tritanopia (blue-blind)';
+$s_plugin_ModoDaltonico_guardar = 'Save';
+$s_plugin_ModoDaltonico_cancelar = 'Cancel';
+$s_plugin_ModoDaltonico_modo_activo = 'Color blind mode on';
+$s_plugin_ModoDaltonico_modo_inactivo = 'Color blind mode off';
+$s_plugin_ModoDaltonico_indicador_activo = 'Color blind mode';
+$s_plugin_ModoDaltonico_configuracion = 'Color Blind Mode';
+$s_plugin_ModoDaltonico_activado = 'Enabled';
+$s_plugin_ModoDaltonico_desactivado = 'Disabled';
+$s_plugin_ModoDaltonico_estado_plugin = 'Plugin status';
+$s_plugin_ModoDaltonico_estado_plugin_ayuda = 'When disabled, the floating button is hidden and no filters are applied.';
+$s_plugin_ModoDaltonico_activo_por_defecto = 'Mode on by default';
+$s_plugin_ModoDaltonico_activo_por_defecto_ayuda = 'Initial state for browsers with no saved preference.';
+$s_plugin_ModoDaltonico_tipo_contraste = 'Default contrast type';
+$s_plugin_ModoDaltonico_tipo_contraste_ayuda = 'Each user can change it from the floating button.';
+$s_plugin_ModoDaltonico_boton_ayuda = 'Click to turn the color filters on or off.';
+$s_plugin_ModoDaltonico_selector_etiqueta = 'Contrast type';
+$s_plugin_ModoDaltonico_selector_ayuda = 'Choose the type of color blindness; the change applies instantly.';

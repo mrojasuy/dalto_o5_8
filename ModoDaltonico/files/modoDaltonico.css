@@ -1,0 +1,175 @@
+/**
+ * Modo Daltónico para MantisBT.
+ *
+ * Estrategia: los colores del tema NO se modifican. Se aplica un filtro de
+ * daltonización (SVG feColorMatrix inyectado por modoDaltonico.js) sobre el
+ * elemento raíz. Las matrices conservan blanco y negro (cada fila suma 1),
+ * por lo que la luminancia de textos y fondos, y la jerarquía visual, se
+ * mantienen; solo se redistribuye la información de color confusa.
+ *
+ * Fallback seguro (CNF3): sin las clases .md-active/.md-ready, que pone el
+ * JS solo cuando el filtro está disponible, no se aplica ningún estilo.
+ */
+
+/* Variables personalizables: no se asume ningún tema base (CNF5). */
+:root {
+  --md-z-index: 1030;
+  --md-offset: 16px;
+  --md-gap: 6px;
+  --md-radius: 6px;
+  --md-font-size: 13px;
+  --md-bg: #1f2937;
+  --md-fg: #ffffff;
+  --md-accent: #ffd400;
+  --md-focus: #ffd400;
+  --md-border: #ffffff;
+  --md-control-height: 34px;
+  --md-reserve: 64px;
+  --md-contrast: 1.05;
+}
+
+/* ---------- Filtros por tipo de contraste ---------- */
+
+html.md-ready.md-active.md-mode-protanopia {
+  filter: url('#md-filter-protanopia') contrast(var(--md-contrast));
+}
+
+html.md-ready.md-active.md-mode-deuteranopia {
+  filter: url('#md-filter-deuteranopia') contrast(var(--md-contrast));
+}
+
+html.md-ready.md-active.md-mode-tritanopia {
+  filter: url('#md-filter-tritanopia') contrast(var(--md-contrast));
+}
+
+/* Contenedor de definiciones SVG: invisible, no ocupa espacio. */
+.md-svg-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* ---------- Widget flotante ---------- */
+
+/* Reserva espacio al final de la página para que el widget no tape contenido. */
+body.md-has-widget {
+  padding-bottom: var(--md-reserve);
+}
+
+.md-widget {
+  position: fixed;
+  right: var(--md-offset);
+  bottom: var(--md-offset);
+  z-index: var(--md-z-index);
+  display: flex;
+  align-items: center;
+  gap: var(--md-gap);
+  max-width: calc(100vw - (2 * var(--md-offset)));
+  padding: var(--md-gap);
+  border: 1px solid var(--md-border);
+  border-radius: var(--md-radius);
+  background: var(--md-bg);
+  color: var(--md-fg);
+  font-size: var(--md-font-size);
+  line-height: 1.3;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+.md-toggle,
+.md-select {
+  min-height: var(--md-control-height);
+  border: 1px solid var(--md-border);
+  border-radius: var(--md-radius);
+  background: var(--md-bg);
+  color: var(--md-fg);
+  font: inherit;
+  cursor: pointer;
+}
+
+.md-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 10px;
+  font-weight: bold;
+}
+
+.md-toggle[aria-pressed='true'] {
+  border-color: var(--md-accent);
+  background: var(--md-accent);
+  color: #000000;
+}
+
+.md-select {
+  padding: 0 6px;
+}
+
+.md-select option {
+  background: #ffffff;
+  color: #000000;
+}
+
+.md-toggle:focus,
+.md-select:focus {
+  outline: 3px solid var(--md-focus);
+  outline-offset: 2px;
+}
+
+/* Indicador de accesibilidad (RF4). */
+.md-badge {
+  display: none;
+  padding: 2px 8px;
+  border-radius: var(--md-radius);
+  background: var(--md-accent);
+  color: #000000;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.md-badge.md-badge-visible {
+  display: inline-block;
+}
+
+/* Texto solo para lectores de pantalla. */
+.md-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Pantallas pequeñas: el indicador se compacta. */
+@media (max-width: 480px) {
+  .md-widget {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .md-badge {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+/* No imprimir el widget ni aplicar filtros en papel. */
+@media print {
+  html.md-ready.md-active {
+    filter: none;
+  }
+
+  .md-widget {
+    display: none;
+  }
+
+  body.md-has-widget {
+    padding-bottom: 0;
+  }
+}
